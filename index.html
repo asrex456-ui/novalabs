@@ -8,62 +8,170 @@
 </head>
 <body>
   <header>
-    <div class="logo">Viral Clip <span>Studio</span></div>
+    <a href="index.html" class="logo">
+      <span class="logo-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+      </span>
+      Viral Clip <span>Studio</span>
+    </a>
     <nav>
-      <a href="index.html">Home</a>
+      <a href="index.html" class="active">Home</a>
+      <a href="#workflow">How It Works</a>
       <a href="#pricing">Pricing</a>
-      <a href="privacy.html">Privacy Policy</a>
+      <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
-      <a href="refund.html">Refund Policy</a>
+      <a href="refund.html">Refunds</a>
       <a href="contact.html">Contact</a>
     </nav>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <h1>Turn Long Videos Into Viral Short Clips</h1>
-      <p>Viral Clip Studio is an Android app built for creators. Find engaging moments quickly and export ready-to-share short clips smoothly without freezing your workflow.</p>
-      <a href="#pricing" class="btn">Download Android APK (Coming Soon)</a>
+    <!-- Hero Section -->
+    <section class="hero-split">
+      <div>
+        <div class="pill-tag">
+          <span class="pulse-dot"></span>
+          Creator-First Android Clip Engine
+        </div>
+        <h1>Turn Long Videos Into <span class="gradient-text">Viral Short Clips</span> in Seconds</h1>
+        <p class="hero-sub">
+          Built for Shorts &amp; Reels creators. Detect high-retention moments automatically and export ready-to-share vertical clips smoothly without freezing your workflow.
+        </p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn">Download Android APK (Coming Soon)</a>
+          <a href="#workflow" class="btn btn-outline">See How It Works</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>2 Free / Day</strong>
+            <span>No credit card to start</span>
+          </div>
+          <div class="stat-item">
+            <strong>9:16 Ready</strong>
+            <span>Shorts &amp; Reels optimized</span>
+          </div>
+          <div class="stat-item">
+            <strong>Zero Auto-Debit</strong>
+            <span>30-day one-time Pro pass</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Visual Preview Card -->
+      <div class="studio-mockup">
+        <div class="mockup-top">
+          <div class="window-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="viral-badge">98% Retention Peak</span>
+        </div>
+
+        <div class="waveform-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:#94a3b8;">
+            <span>Engagement Graph Analysis</span>
+            <span style="color:#38bdf8;">04:12 – 04:58</span>
+          </div>
+          <div class="waveform-bars">
+            <span style="height:28%"></span>
+            <span style="height:42%"></span>
+            <span style="height:35%"></span>
+            <span style="height:78%" class="peak"></span>
+            <span style="height:96%" class="peak"></span>
+            <span style="height:88%" class="peak"></span>
+            <span style="height:64%" class="peak"></span>
+            <span style="height:32%"></span>
+            <span style="height:46%"></span>
+            <span style="height:84%" class="peak"></span>
+            <span style="height:92%" class="peak"></span>
+            <span style="height:40%"></span>
+            <span style="height:26%"></span>
+          </div>
+        </div>
+
+        <div class="clip-row">
+          <div>
+            <strong>Clip #1 — Hook Moment (46s)</strong>
+            <div style="font-size:0.76rem; color:#94a3b8;">1080×1920 • High Audience Spike</div>
+          </div>
+          <span class="clip-tag">READY TO EXPORT</span>
+        </div>
+        <div class="clip-row">
+          <div>
+            <strong>Clip #2 — Key Takeaway (34s)</strong>
+            <div style="font-size:0.76rem; color:#94a3b8;">1080×1920 • Clean Cut</div>
+          </div>
+          <span class="clip-tag">QUEUED</span>
+        </div>
+      </div>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h3>Smart Clip Selection</h3>
-        <p>Spot high-retention moments fast and trim short clips ready for Shorts, Reels, and social feeds.</p>
+    <!-- How It Works / Features -->
+    <section id="workflow">
+      <div class="section-head">
+        <h2>Built for Fast, Non-Blocking Creation</h2>
+        <p>Everything is engineered to keep your phone responsive while extracting high-retention clips.</p>
       </div>
-      <div class="card">
-        <h3>Smooth & Non-Blocking UI</h3>
-        <p>Background loading and lightweight banner slots keep the app responsive without disrupting your work.</p>
-      </div>
-      <div class="card">
-        <h3>Instant Pro Unlock</h3>
-        <p>Start free with daily limits and export ads, or upgrade anytime for unlimited daily clips and ad-free exports.</p>
-      </div>
-    </section>
 
-    <section id="pricing" style="margin-top: 56px;">
-      <h2 style="text-align:center; color:#fff; font-size:1.8rem;">Plans & Pricing</h2>
       <div class="grid">
         <div class="card">
+          <div class="icon-box">01</div>
+          <h3>Smart Clip Selection</h3>
+          <p>Spot high-retention moments fast and trim short clips ready for YouTube Shorts, Instagram Reels, and social feeds.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">02</div>
+          <h3>Smooth &amp; Non-Blocking UI</h3>
+          <p>Background processing and lightweight, fixed-height banner slots keep the app fluid without disrupting your editing.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">03</div>
+          <h3>Instant Cloud Pro Unlock</h3>
+          <p>Start free with daily limits and export ads, or activate a 30-day Pro pass anytime for unlimited daily clips and ad-free exports.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans & Pricing -->
+    <section id="pricing">
+      <div class="section-head">
+        <h2>Simple, Transparent Pricing</h2>
+        <p>Start free every day or unlock unlimited ad-free exports with a 30-day pass.</p>
+        <div class="region-toggle" role="group" aria-label="Select currency region">
+          <button type="button" class="region-btn active" id="btn-in" onclick="setRegion('IN')">🇮🇳 India (INR ₹)</button>
+          <button type="button" class="region-btn" id="btn-intl" onclick="setRegion('INTL')">🌍 International (USD $)</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="card">
           <h3>Free Plan</h3>
-          <div class="price">₹0 / $0 <span style="font-size:0.95rem; color:#94a3b8;">/ month</span></div>
-          <ul>
-            <li>✓ Up to 2 clips per day</li>
-            <li>✓ Ads shown during export</li>
-            <li>✓ Compact banner ad slots in app</li>
+          <div class="price" id="free-price">₹0 <span>/ month</span></div>
+          <p>Ideal for trying out Viral Clip Studio before upgrading.</p>
+          <ul class="feature-list">
+            <li><span class="check">✓</span> Up to 2 clip exports per day</li>
+            <li><span class="check">✓</span> Ads shown during export</li>
+            <li><span class="check">✓</span> Compact non-blocking banner ad slots</li>
+            <li><span class="check">✓</span> Cloud sync across sessions</li>
           </ul>
         </div>
 
-        <div class="card" style="border-color:#0284c7;">
+        <div class="card pro-featured">
+          <span class="popular-ribbon">Creator Pro Pass</span>
           <h3>Pro Plan</h3>
-          <div class="price">₹49 <span style="font-size:0.95rem; color:#94a3b8;">/ 1st month trial (India)</span></div>
-          <p style="font-size:0.88rem; color:#cbd5e1; margin-bottom:6px;">Then <strong>₹99 / month</strong> (One-time monthly pass, no auto-debit)</p>
-          <p style="font-size:0.85rem; color:#38bdf8; margin-bottom:12px;">International: <strong>$4.99</strong> 1st month trial, then <strong>$9.99 / month</strong></p>
-          <ul>
-            <li>✓ Unlimited clips per day</li>
-            <li>✓ Export ads disabled</li>
-            <li>✓ Compact banner ad slots remain</li>
-            <li>✓ Instant digital activation after payment</li>
+          <div class="price" id="pro-trial-price">₹49 <span>/ 1st month trial</span></div>
+          <p id="pro-renewal-text" style="color:#e2e8f0; font-size:0.9rem;">
+            Then <strong>₹99 / month</strong> (One-time 30-day pass, no auto-debit).
+          </p>
+          <p style="font-size:0.82rem; color:#38bdf8; margin-top:4px;">
+            India: ₹49 trial → ₹99/mo &nbsp;|&nbsp; International: $4.99 trial → $9.99/mo
+          </p>
+          <ul class="feature-list">
+            <li><span class="check">✓</span> Unlimited clip exports per day</li>
+            <li><span class="check">✓</span> Export ads completely disabled</li>
+            <li><span class="check">✓</span> Compact banner slots remain non-blocking</li>
+            <li><span class="check">✓</span> Instant digital activation after payment</li>
           </ul>
         </div>
       </div>
@@ -73,11 +181,35 @@
   <footer>
     <div class="links">
       <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-      <a href="refund.html">Cancellation & Refund Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="refund.html">Cancellation &amp; Refund Policy</a>
       <a href="contact.html">Contact Us</a>
     </div>
     <p>© 2026 Viral Clip Studio — Operated by Avinash Kumar, Uttar Pradesh, India.</p>
   </footer>
+
+  <script>
+    function setRegion(region) {
+      const btnIn = document.getElementById('btn-in');
+      const btnIntl = document.getElementById('btn-intl');
+      const freePrice = document.getElementById('free-price');
+      const proPrice = document.getElementById('pro-trial-price');
+      const renewalText = document.getElementById('pro-renewal-text');
+
+      if (region === 'INTL') {
+        btnIntl.classList.add('active');
+        btnIn.classList.remove('active');
+        freePrice.innerHTML = '$0 <span>/ month</span>';
+        proPrice.innerHTML = '$4.99 <span>/ 1st month trial</span>';
+        renewalText.innerHTML = 'Then <strong>$9.99 / month</strong> (One-time 30-day pass, no auto-debit).';
+      } else {
+        btnIn.classList.add('active');
+        btnIntl.classList.remove('active');
+        freePrice.innerHTML = '₹0 <span>/ month</span>';
+        proPrice.innerHTML = '₹49 <span>/ 1st month trial</span>';
+        renewalText.innerHTML = 'Then <strong>₹99 / month</strong> (One-time 30-day pass, no auto-debit).';
+      }
+    }
+  </script>
 </body>
 </html>
