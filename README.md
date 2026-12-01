@@ -1,1 +1,1 @@
-# novalabs
+# viral-clip-studio
