@@ -3,443 +3,729 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Viral Clip Studio — Pro Pass & App</title>
+  <title>NovaLabs — Next-Gen Mobile Apps & Creator Tools</title>
+  <meta name="description" content="NovaLabs builds fast, lightweight Android apps and creator tools. Download Viral Clip Studio and explore upcoming releases." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162033;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #22c55e;
+      --green-dark: #052e16;
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background: #0f172a;
-      color: #f8fafc;
-      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background Glow */
+    .bg-glow {
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.08) 45%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      padding: 32px 16px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 780px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-    }
-
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
+      height: 70px;
+    }
+    .brand {
+      display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
     }
-
-    .brand h1 {
-      font-size: 1.6rem;
-      color: #ffffff;
-    }
-
-    .brand p {
-      font-size: 0.92rem;
-      color: #94a3b8;
-      margin-top: 4px;
-    }
-
-    .region-toggle {
-      display: inline-flex;
-      background: #0f172a;
-      border: 1px solid #334155;
+    .brand-icon {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .region-btn {
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .region-btn.active {
-      background: #2563eb;
-      color: #ffffff;
-    }
-
-    .plans-grid {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      place-items: center;
+      font-weight: 800;
+      color: #070b14;
+      font-size: 1rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070b14 !important;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 700 !important;
+      font-size: 0.88rem !important;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); opacity: 0.92; }
+
+    /* Hero */
+    .hero { padding: 88px 0 64px; text-align: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
       margin-bottom: 24px;
     }
+    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      max-width: 780px;
+      margin: 0 auto 20px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 34px;
+    }
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
-    .plan-card {
-      background: #0f172a;
-      border: 1px solid #334155;
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
       border-radius: 12px;
-      padding: 18px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .plan-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .plan-card.selected {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 1px #38bdf8;
-    }
-
-    .plan-card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .plan-price {
-      font-size: 1.45rem;
       font-weight: 700;
-      color: #38bdf8;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16;
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.22);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(34, 197, 94, 0.32); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--border-hover); background: var(--surface-2); }
+    .btn-disabled {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--muted);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Trust Bar */
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 56px;
+      padding: 22px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .trust-item { text-align: center; }
+    .trust-val { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .trust-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    /* Section Headers */
+    section { padding: 72px 0; }
+    .section-head { text-align: center; max-width: 620px; margin: 0 auto 44px; }
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
       margin-bottom: 8px;
     }
+    .section-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); font-size: 0.98rem; }
 
-    .plan-desc {
-      font-size: 0.85rem;
-      color: #94a3b8;
-      line-height: 1.4;
+    /* Apps Grid */
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .app-card {
+      background: linear-gradient(180deg, rgba(22, 32, 51, 0.85), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    .app-card.featured { border-color: rgba(56, 189, 248, 0.35); }
+    .app-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+    }
+    .app-icon.muted { background: #1e293b; color: #64748b; box-shadow: none; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.25);
+    }
+    .badge.soon { background: rgba(148, 163, 184, 0.12); color: #94a3b8; border-color: rgba(148, 163, 184, 0.2); }
+    .app-name { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
+    .app-desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+    .feature-list { list-style: none; margin-bottom: 22px; display: flex; flex-direction: column; gap: 8px; }
+    .feature-list li { font-size: 0.88rem; color: #cbd5e1; display: flex; align-items: center; gap: 8px; }
+    .check { color: var(--green); font-weight: 800; }
+    .meta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card-actions.single { grid-template-columns: 1fr; }
 
-    .checkout-box {
-      background: #0f172a;
-      border: 1px solid #334155;
+    /* Pricing / Pro Pass Box */
+    .pricing-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .pricing-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .region-switch {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
       border-radius: 12px;
-      padding: 20px;
-      margin-top: 8px;
+      border: 1px solid var(--border);
     }
+    .region-btn {
+      padding: 8px 16px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .region-btn.active { background: #2563eb; color: #fff; }
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .plan-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .plan-card.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.06); }
+    .plan-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+    .plan-price { font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .plan-desc { font-size: 0.88rem; color: var(--muted); }
+    .checkout-bar {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .checkout-info h4 { font-size: 1rem; margin-bottom: 2px; }
+    .checkout-info p { font-size: 0.85rem; color: var(--muted); }
 
-    .checkout-header {
+    /* Why NovaLabs Bento */
+    .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .bento-icon { font-size: 1.5rem; margin-bottom: 12px; }
+    .bento-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .bento-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 18px 22px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .badge {
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .pay-btn {
-      width: 100%;
-      padding: 13px 18px;
-      border: none;
-      border-radius: 10px;
-      background: #16a34a;
-      color: #ffffff;
-      font-size: 1rem;
-      font-weight: 600;
       cursor: pointer;
     }
-
-    .pay-btn:hover {
-      background: #15803d;
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+      padding: 0 22px;
+      color: var(--muted);
+      font-size: 0.92rem;
     }
+    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 18px; }
 
-    .status-msg {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      font-size: 0.9rem;
-      color: #e2e8f0;
-      display: none;
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.5);
+      padding: 48px 0 32px;
+      margin-top: 40px;
     }
-
-    .footer-links {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid #334155;
+    .footer-inner {
       display: flex;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.85rem;
+      gap: 28px;
+      margin-bottom: 32px;
     }
-
-    .footer-links a {
-      color: #94a3b8;
+    .footer-brand p { color: var(--muted); font-size: 0.88rem; max-width: 300px; margin-top: 10px; }
+    .footer-col h4 { font-size: 0.9rem; margin-bottom: 12px; color: var(--text); }
+    .footer-col a {
+      display: block;
+      color: var(--muted);
       text-decoration: none;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: #64748b;
     }
 
-    .footer-links a:hover {
-      color: #ffffff;
-      text-decoration: underline;
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .card-actions { grid-template-columns: 1fr; }
+      .pricing-wrap { padding: 24px 18px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="top-bar">
-      <div class="brand">
-        <h1>Viral Clip Studio</h1>
-        <p>30-Day Creator Pass &amp; App Access</p>
-      </div>
+  <div class="bg-glow"></div>
 
-      <div class="region-toggle" role="group" aria-label="Select Region">
-        <button id="btn-india" class="region-btn active" type="button" onclick="setRegion(true)">
-          🇮🇳 India (INR)
-        </button>
-        <button id="btn-global" class="region-btn" type="button" onclick="setRegion(false)">
-          🌍 Global (USD)
-        </button>
-      </div>
-    </div>
-
-    <!-- Plans -->
-    <div class="plans-grid">
-      <div id="plan-starter" class="plan-card selected" onclick="selectPlan('starter')">
-        <h3>Creator Starter Pass</h3>
-        <div id="price-starter" class="plan-price">₹49</div>
-        <p class="plan-desc">30-day access to standard clip presets and fast export tools.</p>
-      </div>
-
-      <div id="plan-pro" class="plan-card" onclick="selectPlan('pro')">
-        <h3>Creator Pro Pass</h3>
-        <div id="price-pro" class="plan-price">₹199</div>
-        <p class="plan-desc">30-day full access to Pro templates, batch tools, and priority updates.</p>
+  <!-- Navbar -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">N</div>
+        <span>NovaLabs</span>
+      </a>
+      <div class="nav-links">
+        <a href="#apps">Apps</a>
+        <a href="#pro-pass">Pro Pass</a>
+        <a href="#features">Why Us</a>
+        <a href="#faq">FAQ</a>
+        <a href="#apps" class="nav-cta">Download App</a>
       </div>
     </div>
+  </nav>
 
-    <!-- India Checkout (Razorpay) -->
-    <div id="india-checkout" class="checkout-box">
-      <div class="checkout-header">
-        <div>
-          <strong>India Checkout (Razorpay)</strong>
-          <div id="india-summary" style="font-size: 0.9rem; color: #94a3b8; margin-top: 4px;">
-            Selected: Creator Starter Pass — ₹49
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span>Viral Clip Studio v1.0 is now live</span>
+      </div>
+      <h1>Smart Android Apps Built for <span class="gradient-text">Modern Creators</span></h1>
+      <p>Fast, lightweight, and clutter-free mobile utilities crafted by NovaLabs. Download official APKs directly and unlock Pro tools in seconds.</p>
+      <div class="hero-actions">
+        <a href="#apps" class="btn btn-primary">Explore &amp; Download Apps</a>
+        <a href="#pro-pass" class="btn btn-secondary">View Pro Pass Plans</a>
+      </div>
+
+      <div class="trust-bar">
+        <div class="trust-item">
+          <div class="trust-val">100% Official</div>
+          <div class="trust-label">Direct Verified APK Releases</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val">Instant Pro</div>
+          <div class="trust-label">Auto-Activation After Payment</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val">India &amp; Global</div>
+          <div class="trust-label">UPI, Cards &amp; PayPal Ready</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val">Zero Bloat</div>
+          <div class="trust-label">Optimized for Everyday Phones</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Apps Section -->
+  <section id="apps">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">App Directory</div>
+        <h2 class="section-title">Official NovaLabs Apps</h2>
+        <p class="section-sub">Every app is hosted directly via GitHub Releases for fast, safe downloads and clean version updates.</p>
+      </div>
+
+      <div class="apps-grid">
+        <!-- APP 1: Viral Clip Studio -->
+        <div class="app-card featured">
+          <div>
+            <div class="app-top">
+              <div class="app-icon">VC</div>
+              <span class="badge">Live • v1.0</span>
+            </div>
+            <h3 class="app-name">Viral Clip Studio</h3>
+            <p class="app-desc">Create, trim, and export short viral clips effortlessly with creator-ready presets and ad-free Pro exports.</p>
+            <ul class="feature-list">
+              <li><span class="check">✓</span> Free daily clips included out of the box</li>
+              <li><span class="check">✓</span> Unlimited ad-free exports with 30-Day Pro Pass</li>
+              <li><span class="check">✓</span> Instant UPI / Card checkout inside the app</li>
+            </ul>
+          </div>
+          <div>
+            <div class="meta-row">
+              <span>Android 8.0+</span>
+              <span>•</span>
+              <span>~47 MB APK</span>
+              <span>•</span>
+              <span>Updated Dec 2026</span>
+            </div>
+            <div class="card-actions">
+              <a href="YAHAN_APK_LINK_DAALO" class="btn btn-primary">Download APK</a>
+              <a href="#pro-pass" class="btn btn-secondary">Pro Pass</a>
+            </div>
           </div>
         </div>
-        <span class="badge">INR • UPI / Cards / Netbanking</span>
-      </div>
 
-      <button class="pay-btn" type="button" onclick="payWithRazorpay()">
-        Pay with Razorpay
-      </button>
-    </div>
-
-    <!-- Global Checkout (PayPal) -->
-    <div id="global-checkout" class="checkout-box" style="display: none;">
-      <div class="checkout-header">
-        <div>
-          <strong>Global Checkout (PayPal)</strong>
-          <div id="global-summary" style="font-size: 0.9rem; color: #94a3b8; margin-top: 4px;">
-            Selected: Creator Starter Pass — $4.99 USD
+        <!-- FUTURE APP SLOT 1 -->
+        <div class="app-card">
+          <div>
+            <div class="app-top">
+              <div class="app-icon muted">AI</div>
+              <span class="badge soon">In Development</span>
+            </div>
+            <h3 class="app-name">NovaLabs Creator Utility</h3>
+            <p class="app-desc">Our next productivity and AI media tool is currently being built and tested in the lab.</p>
+            <ul class="feature-list">
+              <li><span class="check">•</span> Lightweight mobile-first workflow</li>
+              <li><span class="check">•</span> Built for YouTube, Reels &amp; Shorts creators</li>
+              <li><span class="check">•</span> Free tier + affordable Pro Pass</li>
+            </ul>
+          </div>
+          <div>
+            <div class="meta-row">
+              <span>Android</span>
+              <span>•</span>
+              <span>Upcoming Release</span>
+            </div>
+            <div class="card-actions single">
+              <a href="#" class="btn btn-disabled">Launching Soon</a>
+            </div>
           </div>
         </div>
-        <span class="badge">USD • PayPal</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pro Pass Section -->
+  <section id="pro-pass">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Simple Pricing</div>
+        <h2 class="section-title">30-Day Creator Pro Pass</h2>
+        <p class="section-sub">No forced auto-renewals. Pay once for 30 days of unlimited ad-free exports directly inside the app.</p>
       </div>
 
-      <div id="paypal-button-container"></div>
+      <div class="pricing-wrap">
+        <div class="pricing-top">
+          <div>
+            <h3 style="font-size: 1.2rem; font-weight: 800;">Viral Clip Studio — Pro Pass</h3>
+            <p style="font-size: 0.88rem; color: var(--muted);">Select your region and plan</p>
+          </div>
+          <div class="region-switch">
+            <button class="region-btn active" onclick="setRegion('IN', this)">India (INR)</button>
+            <button class="region-btn" onclick="setRegion('GLOBAL', this)">Global (USD)</button>
+          </div>
+        </div>
+
+        <div class="plans-grid">
+          <div class="plan-card selected" id="plan-starter" onclick="selectPlan('starter')">
+            <div class="plan-name">Creator Starter Pass</div>
+            <div class="plan-price" id="price-starter">₹49</div>
+            <div class="plan-desc">30-day access to unlimited daily clips, standard presets, and ad-free exports.</div>
+          </div>
+          <div class="plan-card" id="plan-pro" onclick="selectPlan('pro')">
+            <div class="plan-name">Creator Pro Pass</div>
+            <div class="plan-price" id="price-pro">₹199</div>
+            <div class="plan-desc">30-day full access to Pro templates, batch tools, and priority updates.</div>
+          </div>
+        </div>
+
+        <div class="checkout-bar">
+          <div class="checkout-info">
+            <h4 id="checkout-title">India Checkout (Razorpay)</h4>
+            <p id="checkout-summary">Selected: Creator Starter Pass — ₹49 (UPI / Cards / Netbanking)</p>
+          </div>
+          <a href="#apps" id="checkout-btn" class="btn btn-primary">Activate in App (₹49)</a>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div id="status-box" class="status-msg"></div>
-
-    <div class="footer-links">
-      <a href="./privacy.html">Privacy Policy</a>
-      <a href="./terms.html">Terms &amp; Conditions</a>
-      <a href="./refund.html">Refund Policy</a>
-      <a href="./contact.html">Contact</a>
+  <!-- Why NovaLabs -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Why NovaLabs</div>
+        <h2 class="section-title">Built Different, Built Clean</h2>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-icon">⚡</div>
+          <h3>Fast &amp; Lightweight</h3>
+          <p>Designed to run smoothly even on mid-range Android devices without heavy background battery drain.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">🔒</div>
+          <h3>Secure Payments</h3>
+          <p>Trusted payment gateways (Razorpay for India &amp; PayPal for Global) ensure 100% encrypted transactions.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">🎯</div>
+          <h3>Creator-First</h3>
+          <p>Every feature is focused on helping short-form video creators save time and publish faster.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">🔄</div>
+          <h3>Growing App Hub</h3>
+          <p>One official destination for all NovaLabs releases, updates, changelogs, and customer support.</p>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Razorpay Checkout SDK -->
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Support</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How do I install the Android APK safely? <span>+</span></button>
+          <div class="faq-a">Download the official APK from the button above, open the file on your Android phone, and allow "Install from this source" if prompted. All NovaLabs APKs are signed and hosted directly on GitHub Releases.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How does the 30-Day Pro Pass activate? <span>+</span></button>
+          <div class="faq-a">Once you complete payment inside Viral Clip Studio via UPI, Card, or Netbanking, your Pro Pass activates immediately and stays saved even after restarting the app.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Is PayPal supported for international users? <span>+</span></button>
+          <div class="faq-a">Global USD checkout via PayPal is currently being finalized and will be enabled shortly alongside our India Razorpay checkout.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How can I contact support for payment or app help? <span>+</span></button>
+          <div class="faq-a">Email us anytime at asrex456@gmail.com with your Payment ID or screenshot, and we will help you resolve it promptly.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#" class="brand">
+            <div class="brand-icon">N</div>
+            <span>NovaLabs</span>
+          </a>
+          <p>Independent mobile app studio building fast, practical tools for creators and everyday users.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#apps">Our Apps</a>
+          <a href="#pro-pass">Pro Pass</a>
+          <a href="#features">Why NovaLabs</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Support</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="refund.html">Refund Policy</a>
+          <a href="mailto:asrex456@gmail.com">asrex456@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 NovaLabs. All rights reserved.</span>
+        <span>Crafted in India for Global Creators</span>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    // ==========================================
-    // CONFIG — Apni Keys / IDs yahan update karein
-    // ==========================================
-    const RAZORPAY_KEY_ID = "rzp_test_YOUR_KEY_HERE"; // Apni Razorpay Key ID daalein
-    const PAYPAL_CLIENT_ID = "YOUR_PAYPAL_CLIENT_ID";   // PayPal Client ID milte hi yahan daalein
+    let currentRegion = 'IN';
+    let currentPlan = 'starter';
 
-    const PRICING = {
-      starter: {
-        name: "Creator Starter Pass",
-        inr: 49,
-        inrPaise: 49 * 100,
-        usd: "4.99"
+    const pricing = {
+      IN: {
+        starter: { price: '₹49', label: 'Creator Starter Pass' },
+        pro: { price: '₹199', label: 'Creator Pro Pass' },
+        title: 'India Checkout (Razorpay)',
+        methods: 'UPI / Cards / Netbanking'
       },
-      pro: {
-        name: "Creator Pro Pass",
-        inr: 199,
-        inrPaise: 199 * 100,
-        usd: "9.99"
+      GLOBAL: {
+        starter: { price: '$1.99', label: 'Creator Starter Pass' },
+        pro: { price: '$4.99', label: 'Creator Pro Pass' },
+        title: 'Global Checkout (PayPal)',
+        methods: 'PayPal / International Cards (Launching Soon)'
       }
     };
 
-    let isIndia = true;
-    let selectedPlanKey = "starter";
-    let paypalSdkLoaded = false;
-
-    function showStatus(message) {
-      const box = document.getElementById("status-box");
-      box.style.display = "block";
-      box.textContent = message;
+    function updatePricingUI() {
+      const cfg = pricing[currentRegion];
+      const selected = cfg[currentPlan];
+      document.getElementById('price-starter').textContent = cfg.starter.price;
+      document.getElementById('price-pro').textContent = cfg.pro.price;
+      document.getElementById('checkout-title').textContent = cfg.title;
+      document.getElementById('checkout-summary').textContent = `Selected: ${selected.label} — ${selected.price} (${cfg.methods})`;
+      document.getElementById('checkout-btn').textContent = currentRegion === 'IN'
+        ? `Activate in App (${selected.price})`
+        : `Global Checkout (${selected.price})`;
     }
 
-    function updatePricesUI() {
-      const starter = PRICING.starter;
-      const pro = PRICING.pro;
-
-      document.getElementById("price-starter").textContent = isIndia ? `₹${starter.inr}` : `$${starter.usd}`;
-      document.getElementById("price-pro").textContent = isIndia ? `₹${pro.inr}` : `$${pro.usd}`;
-
-      const currentPlan = PRICING[selectedPlanKey];
-      document.getElementById("india-summary").textContent =
-        `Selected: ${currentPlan.name} — ₹${currentPlan.inr}`;
-      document.getElementById("global-summary").textContent =
-        `Selected: ${currentPlan.name} — $${currentPlan.usd} USD`;
+    function setRegion(region, btn) {
+      currentRegion = region;
+      document.querySelectorAll('.region-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updatePricingUI();
     }
 
-    function selectPlan(planKey) {
-      selectedPlanKey = planKey;
-      document.getElementById("plan-starter").classList.toggle("selected", planKey === "starter");
-      document.getElementById("plan-pro").classList.toggle("selected", planKey === "pro");
-      updatePricesUI();
-
-      if (!isIndia) {
-        renderPayPalButton();
-      }
+    function selectPlan(plan) {
+      currentPlan = plan;
+      document.getElementById('plan-starter').classList.toggle('selected', plan === 'starter');
+      document.getElementById('plan-pro').classList.toggle('selected', plan === 'pro');
+      updatePricingUI();
     }
 
-    function setRegion(indiaFlag) {
-      isIndia = indiaFlag;
-      document.getElementById("btn-india").classList.toggle("active", isIndia);
-      document.getElementById("btn-global").classList.toggle("active", !isIndia);
-
-      document.getElementById("india-checkout").style.display = isIndia ? "block" : "none";
-      document.getElementById("global-checkout").style.display = isIndia ? "none" : "block";
-
-      updatePricesUI();
-
-      if (!isIndia) {
-        renderPayPalButton();
-      }
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+      btn.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
     }
-
-    function payWithRazorpay() {
-      const plan = PRICING[selectedPlanKey];
-
-      if (!RAZORPAY_KEY_ID || RAZORPAY_KEY_ID.includes("YOUR_KEY_HERE")) {
-        showStatus("Pehle code mein apni RAZORPAY_KEY_ID set karein.");
-        return;
-      }
-
-      const options = {
-        key: RAZORPAY_KEY_ID,
-        amount: plan.inrPaise,
-        currency: "INR",
-        name: "Viral Clip Studio",
-        description: `${plan.name} (30 Days)`,
-        handler: function (response) {
-          showStatus(`Razorpay Payment Successful! Payment ID: ${response.razorpay_payment_id}`);
-        },
-        theme: {
-          color: "#2563eb"
-        }
-      };
-
-      const rzp = new Razorpay(options);
-      rzp.on("payment.failed", function (response) {
-        showStatus(`Payment failed: ${response.error.description}`);
-      });
-      rzp.open();
-    }
-
-    function loadPayPalSdk(callback) {
-      if (paypalSdkLoaded && window.paypal) {
-        callback();
-        return;
-      }
-
-      const existingScript = document.getElementById("paypal-sdk-script");
-      if (existingScript) {
-        existingScript.remove();
-      }
-
-      const script = document.createElement("script");
-      script.id = "paypal-sdk-script";
-      script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&currency=USD`;
-      script.onload = () => {
-        paypalSdkLoaded = true;
-        callback();
-      };
-      script.onerror = () => {
-        showStatus("PayPal SDK load nahi ho paaya. Client ID ya internet connection check karein.");
-      };
-      document.head.appendChild(script);
-    }
-
-    function renderPayPalButton() {
-      const container = document.getElementById("paypal-button-container");
-      const plan = PRICING[selectedPlanKey];
-      container.innerHTML = "";
-
-      if (!PAYPAL_CLIENT_ID || PAYPAL_CLIENT_ID === "YOUR_PAYPAL_CLIENT_ID") {
-        container.innerHTML = `
-          <button class="pay-btn" type="button" style="background:#475569;" onclick="showStatus('PayPal Client ID abhi pending hai. Client ID milte hi PAYPAL_CLIENT_ID mein daal dein.')">
-            PayPal Ready Soon ($${plan.usd} USD)
-          </button>
-        `;
-        return;
-      }
-
-      loadPayPalSdk(() => {
-        container.innerHTML = "";
-        window.paypal.Buttons({
-          createOrder: function (data, actions) {
-            return actions.order.create({
-              purchase_units: [{
-                description: `Viral Clip Studio - ${plan.name}`,
-                amount: {
-                  currency_code: "USD",
-                  value: plan.usd
-                }
-              }]
-            });
-          },
-          onApprove: function (data, actions) {
-            return actions.order.capture().then(function (details) {
-              showStatus(`PayPal Payment Successful! Order ID: ${details.id}`);
-            });
-          },
-          onError: function (err) {
-            console.error("PayPal Checkout Error:", err);
-            showStatus("PayPal checkout mein dikkat aayi. Kripya dubara try karein.");
-          }
-        }).render("#paypal-button-container");
-      });
-    }
-
-    // Initial UI setup
-    updatePricesUI();
   </script>
 </body>
 </html>
