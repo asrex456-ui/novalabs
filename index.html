@@ -3,213 +3,304 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Viral Clip Studio — Extract Viral Clips Faster</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Viral Clip Studio — Smart Clips &amp; Pro Pass</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    :root {
+      --bg: #08101c;
+      --card: #101d32;
+      --card-2: #152642;
+      --text: #f3f7fc;
+      --muted: #9eb0c9;
+      --accent: #1d9bf0;
+      --accent-2: #14b8a6;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #132544 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 24px;
+    }
+    .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.2px; }
+    .region-switch {
+      display: inline-flex; background: var(--card); border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px; gap: 4px;
+    }
+    .region-btn {
+      border: 0; background: transparent; color: var(--muted); padding: 7px 14px;
+      border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    }
+    .region-btn.active { background: var(--accent); color: #fff; }
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: rgba(29, 155, 240, 0.18);
+      color: #7cc8ff; margin-bottom: 12px;
+    }
+    h1 { font-size: 1.65rem; margin-bottom: 8px; }
+    p.sub { color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+    .plans {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.pro { background: linear-gradient(160deg, var(--card-2), var(--card)); border-color: rgba(29, 155, 240, 0.45); }
+    .price { font-size: 1.7rem; font-weight: 800; margin: 10px 0 4px; }
+    .note { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+    ul { list-style: none; color: var(--muted); font-size: 0.92rem; line-height: 1.7; margin-bottom: 18px; }
+    .btn {
+      width: 100%; border: 0; border-radius: 10px; padding: 12px 16px;
+      font-size: 0.98rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+    #statusBox {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; color: var(--muted); font-size: 0.92rem; margin-bottom: 20px;
+      min-height: 48px;
+    }
+    #paypal-button-container { margin-top: 12px; }
+    footer {
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+      color: var(--muted); font-size: 0.88rem; padding-top: 12px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); text-decoration: underline; }
+  </style>
 </head>
 <body>
-  <header>
-    <a href="index.html" class="logo">
-      <span class="logo-badge">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="5 3 19 12 5 21 5 3"></polygon>
-        </svg>
-      </span>
-      Viral Clip <span>Studio</span>
-    </a>
-    <nav>
-      <a href="index.html" class="active">Home</a>
-      <a href="#workflow">How It Works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="refund.html">Refunds</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
-
-  <main class="container">
-    <!-- Hero Section -->
-    <section class="hero-split">
-      <div>
-        <div class="pill-tag">
-          <span class="pulse-dot"></span>
-          Creator-First Android Clip Engine
-        </div>
-        <h1>Turn Long Videos Into <span class="gradient-text">Viral Short Clips</span> in Seconds</h1>
-        <p class="hero-sub">
-          Built for Shorts &amp; Reels creators. Detect high-retention moments automatically and export ready-to-share vertical clips smoothly without freezing your workflow.
-        </p>
-        <div class="hero-actions">
-          <a href="#pricing" class="btn">Download Android APK (Coming Soon)</a>
-          <a href="#workflow" class="btn btn-outline">See How It Works</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <strong>2 Free / Day</strong>
-            <span>No credit card to start</span>
-          </div>
-          <div class="stat-item">
-            <strong>9:16 Ready</strong>
-            <span>Shorts &amp; Reels optimized</span>
-          </div>
-          <div class="stat-item">
-            <strong>Zero Auto-Debit</strong>
-            <span>30-day one-time Pro pass</span>
-          </div>
-        </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">Viral Clip Studio</div>
+      <div class="region-switch" role="group" aria-label="Region selector">
+        <button id="btnIN" class="region-btn" onclick="setRegion(true)">🇮🇳 India (INR)</button>
+        <button id="btnINTL" class="region-btn" onclick="setRegion(false)">🌍 Global (USD)</button>
       </div>
+    </header>
 
-      <!-- Studio Visual Preview Card -->
-      <div class="studio-mockup">
-        <div class="mockup-top">
-          <div class="window-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="viral-badge">98% Retention Peak</span>
-        </div>
-
-        <div class="waveform-box">
-          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:#94a3b8;">
-            <span>Engagement Graph Analysis</span>
-            <span style="color:#38bdf8;">04:12 – 04:58</span>
-          </div>
-          <div class="waveform-bars">
-            <span style="height:28%"></span>
-            <span style="height:42%"></span>
-            <span style="height:35%"></span>
-            <span style="height:78%" class="peak"></span>
-            <span style="height:96%" class="peak"></span>
-            <span style="height:88%" class="peak"></span>
-            <span style="height:64%" class="peak"></span>
-            <span style="height:32%"></span>
-            <span style="height:46%"></span>
-            <span style="height:84%" class="peak"></span>
-            <span style="height:92%" class="peak"></span>
-            <span style="height:40%"></span>
-            <span style="height:26%"></span>
-          </div>
-        </div>
-
-        <div class="clip-row">
-          <div>
-            <strong>Clip #1 — Hook Moment (46s)</strong>
-            <div style="font-size:0.76rem; color:#94a3b8;">1080×1920 • High Audience Spike</div>
-          </div>
-          <span class="clip-tag">READY TO EXPORT</span>
-        </div>
-        <div class="clip-row">
-          <div>
-            <strong>Clip #2 — Key Takeaway (34s)</strong>
-            <div style="font-size:0.76rem; color:#94a3b8;">1080×1920 • Clean Cut</div>
-          </div>
-          <span class="clip-tag">QUEUED</span>
-        </div>
-      </div>
+    <section class="hero">
+      <div id="regionBadge" class="badge">DETECTING REGION...</div>
+      <h1 id="heroTitle">Create Short Clips Faster</h1>
+      <p id="heroSub" class="sub">
+        Start free every day or unlock a 30-day one-time Pro pass with your local payment option.
+      </p>
     </section>
 
-    <!-- How It Works / Features -->
-    <section id="workflow">
-      <div class="section-head">
-        <h2>Built for Fast, Non-Blocking Creation</h2>
-        <p>Everything is engineered to keep your phone responsive while extracting high-retention clips.</p>
-      </div>
-
-      <div class="grid">
-        <div class="card">
-          <div class="icon-box">01</div>
-          <h3>Smart Clip Selection</h3>
-          <p>Spot high-retention moments fast and trim short clips ready for YouTube Shorts, Instagram Reels, and social feeds.</p>
-        </div>
-        <div class="card">
-          <div class="icon-box">02</div>
-          <h3>Smooth &amp; Non-Blocking UI</h3>
-          <p>Background processing and lightweight, fixed-height banner slots keep the app fluid without disrupting your editing.</p>
-        </div>
-        <div class="card">
-          <div class="icon-box">03</div>
-          <h3>Instant Cloud Pro Unlock</h3>
-          <p>Start free with daily limits and export ads, or activate a 30-day Pro pass anytime for unlimited daily clips and ad-free exports.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Plans & Pricing -->
-    <section id="pricing">
-      <div class="section-head">
-        <h2>Simple, Transparent Pricing</h2>
-        <p>Start free every day or unlock unlimited ad-free exports with a 30-day pass.</p>
-        <div class="region-toggle" role="group" aria-label="Select currency region">
-          <button type="button" class="region-btn active" id="btn-in" onclick="setRegion('IN')">🇮🇳 India (INR ₹)</button>
-          <button type="button" class="region-btn" id="btn-intl" onclick="setRegion('INTL')">🌍 International (USD $)</button>
-        </div>
-      </div>
-
-      <div class="pricing-grid">
-        <div class="card">
+    <section class="plans">
+      <div class="card">
+        <div>
           <h3>Free Plan</h3>
-          <div class="price" id="free-price">₹0 <span>/ month</span></div>
-          <p>Ideal for trying out Viral Clip Studio before upgrading.</p>
-          <ul class="feature-list">
-            <li><span class="check">✓</span> Up to 2 clip exports per day</li>
-            <li><span class="check">✓</span> Ads shown during export</li>
-            <li><span class="check">✓</span> Compact non-blocking banner ad slots</li>
-            <li><span class="check">✓</span> Cloud sync across sessions</li>
+          <div class="price">₹0 / $0</div>
+          <div class="note">2 free clips per day</div>
+          <ul>
+            <li>• Up to 2 clips daily</li>
+            <li>• Standard export queue</li>
+            <li>• No card required</li>
           </ul>
         </div>
+        <button class="btn btn-secondary" onclick="selectFree()">Continue Free</button>
+      </div>
 
-        <div class="card pro-featured">
-          <span class="popular-ribbon">Creator Pro Pass</span>
-          <h3>Pro Plan</h3>
-          <div class="price" id="pro-trial-price">₹49 <span>/ 1st month trial</span></div>
-          <p id="pro-renewal-text" style="color:#e2e8f0; font-size:0.9rem;">
-            Then <strong>₹99 / month</strong> (One-time 30-day pass, no auto-debit).
-          </p>
-          <p style="font-size:0.82rem; color:#38bdf8; margin-top:4px;">
-            India: ₹49 trial → ₹99/mo &nbsp;|&nbsp; International: $4.99 trial → $9.99/mo
-          </p>
-          <ul class="feature-list">
-            <li><span class="check">✓</span> Unlimited clip exports per day</li>
-            <li><span class="check">✓</span> Export ads completely disabled</li>
-            <li><span class="check">✓</span> Compact banner slots remain non-blocking</li>
-            <li><span class="check">✓</span> Instant digital activation after payment</li>
+      <div class="card pro">
+        <div>
+          <h3>Pro 30-Day Pass</h3>
+          <div id="proPrice" class="price">₹49</div>
+          <div id="proNote" class="note">1st month pass • Then ₹99/month (one-time, no auto-debit)</div>
+          <ul id="proFeatures">
+            <li>• Unlimited daily clip exports</li>
+            <li>• Priority processing</li>
+            <li>• Powered by Razorpay (UPI / Cards / NetBanking)</li>
           </ul>
         </div>
+        <button id="payBtn" class="btn btn-primary" onclick="startCheckout()">Pay with Razorpay</button>
+        <div id="paypal-button-container" style="display:none;"></div>
       </div>
     </section>
-  </main>
 
-  <footer>
-    <div class="links">
+    <div id="statusBox">Ready. Select a plan or switch region anytime.</div>
+
+    <footer>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms &amp; Conditions</a>
-      <a href="refund.html">Cancellation &amp; Refund Policy</a>
+      <a href="refund.html">Refund Policy</a>
       <a href="contact.html">Contact Us</a>
-    </div>
-    <p>© 2026 Viral Clip Studio — Operated by Avinash Kumar, Uttar Pradesh, India.</p>
-  </footer>
+    </footer>
+  </div>
 
   <script>
-    function setRegion(region) {
-      const btnIn = document.getElementById('btn-in');
-      const btnIntl = document.getElementById('btn-intl');
-      const freePrice = document.getElementById('free-price');
-      const proPrice = document.getElementById('pro-trial-price');
-      const renewalText = document.getElementById('pro-renewal-text');
+    // Replace with your live Razorpay Key ID once approved, or keep test key for testing
+    const RAZORPAY_KEY_ID = "rzp_test_U2nQWNx9DbaRJ8";
+    // Replace with your PayPal Business Client ID from developer.paypal.com
+    const PAYPAL_CLIENT_ID = "REPLACE_WITH_PAYPAL_CLIENT_ID";
 
-      if (region === 'INTL') {
-        btnIntl.classList.add('active');
-        btnIn.classList.remove('active');
-        freePrice.innerHTML = '$0 <span>/ month</span>';
-        proPrice.innerHTML = '$4.99 <span>/ 1st month trial</span>';
-        renewalText.innerHTML = 'Then <strong>$9.99 / month</strong> (One-time 30-day pass, no auto-debit).';
-      } else {
-        btnIn.classList.add('active');
-        btnIntl.classList.remove('active');
-        freePrice.innerHTML = '₹0 <span>/ month</span>';
-        proPrice.innerHTML = '₹49 <span>/ 1st month trial</span>';
-        renewalText.innerHTML = 'Then <strong>₹99 / month</strong> (One-time 30-day pass, no auto-debit).';
+    const INDIA_TRIAL_INR = 49;
+    const INTL_TRIAL_USD = "4.99";
+    const INTL_RENEWAL_USD = "9.99";
+
+    let isIndia = true;
+    let paypalSdkLoaded = false;
+
+    function detectIndiaByTimezone() {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        return tz === "Asia/Kolkata" || tz === "Asia/Calcutta";
+      } catch (_) {
+        return true;
       }
     }
+
+    function setStatus(msg) {
+      document.getElementById("statusBox").textContent = msg;
+    }
+
+    function setRegion(indiaFlag) {
+      isIndia = Boolean(indiaFlag);
+      document.getElementById("btnIN").classList.toggle("active", isIndia);
+      document.getElementById("btnINTL").classList.toggle("active", !isIndia);
+
+      const badge = document.getElementById("regionBadge");
+      const proPrice = document.getElementById("proPrice");
+      const proNote = document.getElementById("proNote");
+      const proFeatures = document.getElementById("proFeatures");
+      const payBtn = document.getElementById("payBtn");
+      const ppContainer = document.getElementById("paypal-button-container");
+
+      if (isIndia) {
+        badge.textContent = "🇮🇳 INDIA STOREFRONT • INR + RAZORPAY";
+        proPrice.textContent = `₹${INDIA_TRIAL_INR}`;
+        proNote.textContent = "1st month pass • Then ₹99/month (one-time pass, no auto-debit)";
+        proFeatures.innerHTML = `
+          <li>• Unlimited daily clip exports</li>
+          <li>• Priority processing</li>
+          <li>• Checkout via Razorpay (INR)</li>
+        `;
+        payBtn.style.display = "block";
+        payBtn.textContent = `Pay ₹${INDIA_TRIAL_INR} with Razorpay`;
+        ppContainer.style.display = "none";
+        setStatus("India mode active: ₹49 first-month pass via Razorpay.");
+      } else {
+        badge.textContent = "🌍 GLOBAL STOREFRONT • USD + PAYPAL";
+        proPrice.textContent = `$${INTL_TRIAL_USD}`;
+        proNote.textContent = `1st month pass • Then $${INTL_RENEWAL_USD}/month (one-time pass, no auto-debit)`;
+        proFeatures.innerHTML = `
+          <li>• Unlimited daily clip exports</li>
+          <li>• Priority processing</li>
+          <li>• Checkout via PayPal (USD)</li>
+        `;
+        payBtn.style.display = "block";
+        payBtn.textContent = `Pay $${INTL_TRIAL_USD} with PayPal`;
+        ppContainer.style.display = "none";
+        setStatus("Global mode active: $4.99 first-month pass via PayPal.");
+      }
+    }
+
+    function selectFree() {
+      setStatus("Free plan selected: 2 clips per day available.");
+    }
+
+    function startCheckout() {
+      if (isIndia) {
+        openRazorpayCheckout();
+      } else {
+        openPayPalCheckout();
+      }
+    }
+
+    function openRazorpayCheckout() {
+      if (typeof window.Razorpay === "undefined") {
+        setStatus("Razorpay checkout script failed to load. Check internet or ad-blocker.");
+        return;
+      }
+      const options = {
+        key: RAZORPAY_KEY_ID,
+        amount: INDIA_TRIAL_INR * 100, // paise
+        currency: "INR",
+        name: "Viral Clip Studio",
+        description: "Pro 30-Day Pass (1st Month)",
+        handler: function (response) {
+          setStatus(`Payment successful! Razorpay Payment ID: ${response.razorpay_payment_id}`);
+        },
+        modal: {
+          ondismiss: function () {
+            setStatus("Razorpay checkout closed before completion.");
+          }
+        },
+        theme: { color: "#1d9bf0" }
+      };
+      const rzp = new window.Razorpay(options);
+      rzp.on("payment.failed", function (err) {
+        setStatus(`Payment failed: ${err.error && err.error.description ? err.error.description : "Unknown error"}`);
+      });
+      rzp.open();
+    }
+
+    function openPayPalCheckout() {
+      if (!PAYPAL_CLIENT_ID || PAYPAL_CLIENT_ID.startsWith("REPLACE_WITH_")) {
+        setStatus("Add your PayPal Client ID in PAYPAL_CLIENT_ID first to render live PayPal buttons.");
+        return;
+      }
+      const ppContainer = document.getElementById("paypal-button-container");
+      ppContainer.style.display = "block";
+
+      const renderButtons = () => {
+        if (!window.paypal || !window.paypal.Buttons) {
+          setStatus("PayPal SDK unavailable.");
+          return;
+        }
+        ppContainer.innerHTML = "";
+        window.paypal.Buttons({
+          createOrder: function (_data, actions) {
+            return actions.order.create({
+              purchase_units: [{
+                description: "Viral Clip Studio — Pro 30-Day Pass (1st Month)",
+                amount: { currency_code: "USD", value: INTL_TRIAL_USD }
+              }]
+            });
+          },
+          onApprove: function (_data, actions) {
+            return actions.order.capture().then(function (details) {
+              const payerName = details.payer && details.payer.name ? details.payer.name.given_name : "Customer";
+              setStatus(`PayPal payment completed by ${payerName}. Order ID: ${details.id}`);
+            });
+          },
+          onError: function () {
+            setStatus("PayPal checkout encountered an error.");
+          }
+        }).render("#paypal-button-container");
+      };
+
+      if (paypalSdkLoaded) {
+        renderButtons();
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&currency=USD`;
+      script.onload = function () {
+        paypalSdkLoaded = true;
+        renderButtons();
+      };
+      script.onerror = function () {
+        setStatus("Failed to load PayPal SDK.");
+      };
+      document.head.appendChild(script);
+    }
+
+    // Initialize automatically on page load
+    setRegion(detectIndiaByTimezone());
   </script>
 </body>
 </html>
