@@ -3,304 +3,443 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Viral Clip Studio — Smart Clips &amp; Pro Pass</title>
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <title>Viral Clip Studio — Pro Pass & App</title>
   <style>
-    :root {
-      --bg: #08101c;
-      --card: #101d32;
-      --card-2: #152642;
-      --text: #f3f7fc;
-      --muted: #9eb0c9;
-      --accent: #1d9bf0;
-      --accent-2: #14b8a6;
-      --border: rgba(255, 255, 255, 0.1);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
     body {
-      background: radial-gradient(circle at top, #132544 0%, var(--bg) 60%);
-      color: var(--text);
+      background: #0f172a;
+      color: #f8fafc;
       min-height: 100vh;
-      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px;
     }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 24px;
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
     }
-    .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.2px; }
-    .region-switch {
-      display: inline-flex; background: var(--card); border: 1px solid var(--border);
-      border-radius: 999px; padding: 4px; gap: 4px;
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
     }
+
+    .brand h1 {
+      font-size: 1.6rem;
+      color: #ffffff;
+    }
+
+    .brand p {
+      font-size: 0.92rem;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .region-toggle {
+      display: inline-flex;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
     .region-btn {
-      border: 0; background: transparent; color: var(--muted); padding: 7px 14px;
-      border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
     }
-    .region-btn.active { background: var(--accent); color: #fff; }
-    .hero {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 24px; margin-bottom: 20px;
+
+    .region-btn.active {
+      background: #2563eb;
+      color: #ffffff;
     }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .plan-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .plan-card.selected {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px #38bdf8;
+    }
+
+    .plan-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .plan-price {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+
+    .plan-desc {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    .checkout-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 8px;
+    }
+
+    .checkout-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
     .badge {
-      display: inline-block; font-size: 0.78rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; background: rgba(29, 155, 240, 0.18);
-      color: #7cc8ff; margin-bottom: 12px;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
     }
-    h1 { font-size: 1.65rem; margin-bottom: 8px; }
-    p.sub { color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
-    .plans {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px; margin-bottom: 20px;
+
+    .pay-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+
+    .pay-btn:hover {
+      background: #15803d;
     }
-    .card.pro { background: linear-gradient(160deg, var(--card-2), var(--card)); border-color: rgba(29, 155, 240, 0.45); }
-    .price { font-size: 1.7rem; font-weight: 800; margin: 10px 0 4px; }
-    .note { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
-    ul { list-style: none; color: var(--muted); font-size: 0.92rem; line-height: 1.7; margin-bottom: 18px; }
-    .btn {
-      width: 100%; border: 0; border-radius: 10px; padding: 12px 16px;
-      font-size: 0.98rem; font-weight: 700; cursor: pointer;
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      display: none;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text); }
-    #statusBox {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 16px; color: var(--muted); font-size: 0.92rem; margin-bottom: 20px;
-      min-height: 48px;
+
+    .footer-links {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #334155;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
     }
-    #paypal-button-container { margin-top: 12px; }
-    footer {
-      display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
-      color: var(--muted); font-size: 0.88rem; padding-top: 12px;
+
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
     }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--text); text-decoration: underline; }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">Viral Clip Studio</div>
-      <div class="region-switch" role="group" aria-label="Region selector">
-        <button id="btnIN" class="region-btn" onclick="setRegion(true)">🇮🇳 India (INR)</button>
-        <button id="btnINTL" class="region-btn" onclick="setRegion(false)">🌍 Global (USD)</button>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>Viral Clip Studio</h1>
+        <p>30-Day Creator Pass &amp; App Access</p>
       </div>
-    </header>
 
-    <section class="hero">
-      <div id="regionBadge" class="badge">DETECTING REGION...</div>
-      <h1 id="heroTitle">Create Short Clips Faster</h1>
-      <p id="heroSub" class="sub">
-        Start free every day or unlock a 30-day one-time Pro pass with your local payment option.
-      </p>
-    </section>
+      <div class="region-toggle" role="group" aria-label="Select Region">
+        <button id="btn-india" class="region-btn active" type="button" onclick="setRegion(true)">
+          🇮🇳 India (INR)
+        </button>
+        <button id="btn-global" class="region-btn" type="button" onclick="setRegion(false)">
+          🌍 Global (USD)
+        </button>
+      </div>
+    </div>
 
-    <section class="plans">
-      <div class="card">
+    <!-- Plans -->
+    <div class="plans-grid">
+      <div id="plan-starter" class="plan-card selected" onclick="selectPlan('starter')">
+        <h3>Creator Starter Pass</h3>
+        <div id="price-starter" class="plan-price">₹49</div>
+        <p class="plan-desc">30-day access to standard clip presets and fast export tools.</p>
+      </div>
+
+      <div id="plan-pro" class="plan-card" onclick="selectPlan('pro')">
+        <h3>Creator Pro Pass</h3>
+        <div id="price-pro" class="plan-price">₹199</div>
+        <p class="plan-desc">30-day full access to Pro templates, batch tools, and priority updates.</p>
+      </div>
+    </div>
+
+    <!-- India Checkout (Razorpay) -->
+    <div id="india-checkout" class="checkout-box">
+      <div class="checkout-header">
         <div>
-          <h3>Free Plan</h3>
-          <div class="price">₹0 / $0</div>
-          <div class="note">2 free clips per day</div>
-          <ul>
-            <li>• Up to 2 clips daily</li>
-            <li>• Standard export queue</li>
-            <li>• No card required</li>
-          </ul>
+          <strong>India Checkout (Razorpay)</strong>
+          <div id="india-summary" style="font-size: 0.9rem; color: #94a3b8; margin-top: 4px;">
+            Selected: Creator Starter Pass — ₹49
+          </div>
         </div>
-        <button class="btn btn-secondary" onclick="selectFree()">Continue Free</button>
+        <span class="badge">INR • UPI / Cards / Netbanking</span>
       </div>
 
-      <div class="card pro">
+      <button class="pay-btn" type="button" onclick="payWithRazorpay()">
+        Pay with Razorpay
+      </button>
+    </div>
+
+    <!-- Global Checkout (PayPal) -->
+    <div id="global-checkout" class="checkout-box" style="display: none;">
+      <div class="checkout-header">
         <div>
-          <h3>Pro 30-Day Pass</h3>
-          <div id="proPrice" class="price">₹49</div>
-          <div id="proNote" class="note">1st month pass • Then ₹99/month (one-time, no auto-debit)</div>
-          <ul id="proFeatures">
-            <li>• Unlimited daily clip exports</li>
-            <li>• Priority processing</li>
-            <li>• Powered by Razorpay (UPI / Cards / NetBanking)</li>
-          </ul>
+          <strong>Global Checkout (PayPal)</strong>
+          <div id="global-summary" style="font-size: 0.9rem; color: #94a3b8; margin-top: 4px;">
+            Selected: Creator Starter Pass — $4.99 USD
+          </div>
         </div>
-        <button id="payBtn" class="btn btn-primary" onclick="startCheckout()">Pay with Razorpay</button>
-        <div id="paypal-button-container" style="display:none;"></div>
+        <span class="badge">USD • PayPal</span>
       </div>
-    </section>
 
-    <div id="statusBox">Ready. Select a plan or switch region anytime.</div>
+      <div id="paypal-button-container"></div>
+    </div>
 
-    <footer>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms &amp; Conditions</a>
-      <a href="refund.html">Refund Policy</a>
-      <a href="contact.html">Contact Us</a>
-    </footer>
+    <div id="status-box" class="status-msg"></div>
+
+    <div class="footer-links">
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms &amp; Conditions</a>
+      <a href="./refund.html">Refund Policy</a>
+      <a href="./contact.html">Contact</a>
+    </div>
   </div>
 
-  <script>
-    // Replace with your live Razorpay Key ID once approved, or keep test key for testing
-    const RAZORPAY_KEY_ID = "rzp_test_U2nQWNx9DbaRJ8";
-    // Replace with your PayPal Business Client ID from developer.paypal.com
-    const PAYPAL_CLIENT_ID = "REPLACE_WITH_PAYPAL_CLIENT_ID";
+  <!-- Razorpay Checkout SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
-    const INDIA_TRIAL_INR = 49;
-    const INTL_TRIAL_USD = "4.99";
-    const INTL_RENEWAL_USD = "9.99";
+  <script>
+    // ==========================================
+    // CONFIG — Apni Keys / IDs yahan update karein
+    // ==========================================
+    const RAZORPAY_KEY_ID = "rzp_test_YOUR_KEY_HERE"; // Apni Razorpay Key ID daalein
+    const PAYPAL_CLIENT_ID = "YOUR_PAYPAL_CLIENT_ID";   // PayPal Client ID milte hi yahan daalein
+
+    const PRICING = {
+      starter: {
+        name: "Creator Starter Pass",
+        inr: 49,
+        inrPaise: 49 * 100,
+        usd: "4.99"
+      },
+      pro: {
+        name: "Creator Pro Pass",
+        inr: 199,
+        inrPaise: 199 * 100,
+        usd: "9.99"
+      }
+    };
 
     let isIndia = true;
+    let selectedPlanKey = "starter";
     let paypalSdkLoaded = false;
 
-    function detectIndiaByTimezone() {
-      try {
-        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-        return tz === "Asia/Kolkata" || tz === "Asia/Calcutta";
-      } catch (_) {
-        return true;
-      }
+    function showStatus(message) {
+      const box = document.getElementById("status-box");
+      box.style.display = "block";
+      box.textContent = message;
     }
 
-    function setStatus(msg) {
-      document.getElementById("statusBox").textContent = msg;
+    function updatePricesUI() {
+      const starter = PRICING.starter;
+      const pro = PRICING.pro;
+
+      document.getElementById("price-starter").textContent = isIndia ? `₹${starter.inr}` : `$${starter.usd}`;
+      document.getElementById("price-pro").textContent = isIndia ? `₹${pro.inr}` : `$${pro.usd}`;
+
+      const currentPlan = PRICING[selectedPlanKey];
+      document.getElementById("india-summary").textContent =
+        `Selected: ${currentPlan.name} — ₹${currentPlan.inr}`;
+      document.getElementById("global-summary").textContent =
+        `Selected: ${currentPlan.name} — $${currentPlan.usd} USD`;
+    }
+
+    function selectPlan(planKey) {
+      selectedPlanKey = planKey;
+      document.getElementById("plan-starter").classList.toggle("selected", planKey === "starter");
+      document.getElementById("plan-pro").classList.toggle("selected", planKey === "pro");
+      updatePricesUI();
+
+      if (!isIndia) {
+        renderPayPalButton();
+      }
     }
 
     function setRegion(indiaFlag) {
-      isIndia = Boolean(indiaFlag);
-      document.getElementById("btnIN").classList.toggle("active", isIndia);
-      document.getElementById("btnINTL").classList.toggle("active", !isIndia);
+      isIndia = indiaFlag;
+      document.getElementById("btn-india").classList.toggle("active", isIndia);
+      document.getElementById("btn-global").classList.toggle("active", !isIndia);
 
-      const badge = document.getElementById("regionBadge");
-      const proPrice = document.getElementById("proPrice");
-      const proNote = document.getElementById("proNote");
-      const proFeatures = document.getElementById("proFeatures");
-      const payBtn = document.getElementById("payBtn");
-      const ppContainer = document.getElementById("paypal-button-container");
+      document.getElementById("india-checkout").style.display = isIndia ? "block" : "none";
+      document.getElementById("global-checkout").style.display = isIndia ? "none" : "block";
 
-      if (isIndia) {
-        badge.textContent = "🇮🇳 INDIA STOREFRONT • INR + RAZORPAY";
-        proPrice.textContent = `₹${INDIA_TRIAL_INR}`;
-        proNote.textContent = "1st month pass • Then ₹99/month (one-time pass, no auto-debit)";
-        proFeatures.innerHTML = `
-          <li>• Unlimited daily clip exports</li>
-          <li>• Priority processing</li>
-          <li>• Checkout via Razorpay (INR)</li>
-        `;
-        payBtn.style.display = "block";
-        payBtn.textContent = `Pay ₹${INDIA_TRIAL_INR} with Razorpay`;
-        ppContainer.style.display = "none";
-        setStatus("India mode active: ₹49 first-month pass via Razorpay.");
-      } else {
-        badge.textContent = "🌍 GLOBAL STOREFRONT • USD + PAYPAL";
-        proPrice.textContent = `$${INTL_TRIAL_USD}`;
-        proNote.textContent = `1st month pass • Then $${INTL_RENEWAL_USD}/month (one-time pass, no auto-debit)`;
-        proFeatures.innerHTML = `
-          <li>• Unlimited daily clip exports</li>
-          <li>• Priority processing</li>
-          <li>• Checkout via PayPal (USD)</li>
-        `;
-        payBtn.style.display = "block";
-        payBtn.textContent = `Pay $${INTL_TRIAL_USD} with PayPal`;
-        ppContainer.style.display = "none";
-        setStatus("Global mode active: $4.99 first-month pass via PayPal.");
+      updatePricesUI();
+
+      if (!isIndia) {
+        renderPayPalButton();
       }
     }
 
-    function selectFree() {
-      setStatus("Free plan selected: 2 clips per day available.");
-    }
+    function payWithRazorpay() {
+      const plan = PRICING[selectedPlanKey];
 
-    function startCheckout() {
-      if (isIndia) {
-        openRazorpayCheckout();
-      } else {
-        openPayPalCheckout();
-      }
-    }
-
-    function openRazorpayCheckout() {
-      if (typeof window.Razorpay === "undefined") {
-        setStatus("Razorpay checkout script failed to load. Check internet or ad-blocker.");
+      if (!RAZORPAY_KEY_ID || RAZORPAY_KEY_ID.includes("YOUR_KEY_HERE")) {
+        showStatus("Pehle code mein apni RAZORPAY_KEY_ID set karein.");
         return;
       }
+
       const options = {
         key: RAZORPAY_KEY_ID,
-        amount: INDIA_TRIAL_INR * 100, // paise
+        amount: plan.inrPaise,
         currency: "INR",
         name: "Viral Clip Studio",
-        description: "Pro 30-Day Pass (1st Month)",
+        description: `${plan.name} (30 Days)`,
         handler: function (response) {
-          setStatus(`Payment successful! Razorpay Payment ID: ${response.razorpay_payment_id}`);
+          showStatus(`Razorpay Payment Successful! Payment ID: ${response.razorpay_payment_id}`);
         },
-        modal: {
-          ondismiss: function () {
-            setStatus("Razorpay checkout closed before completion.");
-          }
-        },
-        theme: { color: "#1d9bf0" }
+        theme: {
+          color: "#2563eb"
+        }
       };
-      const rzp = new window.Razorpay(options);
-      rzp.on("payment.failed", function (err) {
-        setStatus(`Payment failed: ${err.error && err.error.description ? err.error.description : "Unknown error"}`);
+
+      const rzp = new Razorpay(options);
+      rzp.on("payment.failed", function (response) {
+        showStatus(`Payment failed: ${response.error.description}`);
       });
       rzp.open();
     }
 
-    function openPayPalCheckout() {
-      if (!PAYPAL_CLIENT_ID || PAYPAL_CLIENT_ID.startsWith("REPLACE_WITH_")) {
-        setStatus("Add your PayPal Client ID in PAYPAL_CLIENT_ID first to render live PayPal buttons.");
+    function loadPayPalSdk(callback) {
+      if (paypalSdkLoaded && window.paypal) {
+        callback();
         return;
       }
-      const ppContainer = document.getElementById("paypal-button-container");
-      ppContainer.style.display = "block";
 
-      const renderButtons = () => {
-        if (!window.paypal || !window.paypal.Buttons) {
-          setStatus("PayPal SDK unavailable.");
-          return;
-        }
-        ppContainer.innerHTML = "";
-        window.paypal.Buttons({
-          createOrder: function (_data, actions) {
-            return actions.order.create({
-              purchase_units: [{
-                description: "Viral Clip Studio — Pro 30-Day Pass (1st Month)",
-                amount: { currency_code: "USD", value: INTL_TRIAL_USD }
-              }]
-            });
-          },
-          onApprove: function (_data, actions) {
-            return actions.order.capture().then(function (details) {
-              const payerName = details.payer && details.payer.name ? details.payer.name.given_name : "Customer";
-              setStatus(`PayPal payment completed by ${payerName}. Order ID: ${details.id}`);
-            });
-          },
-          onError: function () {
-            setStatus("PayPal checkout encountered an error.");
-          }
-        }).render("#paypal-button-container");
-      };
-
-      if (paypalSdkLoaded) {
-        renderButtons();
-        return;
+      const existingScript = document.getElementById("paypal-sdk-script");
+      if (existingScript) {
+        existingScript.remove();
       }
 
       const script = document.createElement("script");
+      script.id = "paypal-sdk-script";
       script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&currency=USD`;
-      script.onload = function () {
+      script.onload = () => {
         paypalSdkLoaded = true;
-        renderButtons();
+        callback();
       };
-      script.onerror = function () {
-        setStatus("Failed to load PayPal SDK.");
+      script.onerror = () => {
+        showStatus("PayPal SDK load nahi ho paaya. Client ID ya internet connection check karein.");
       };
       document.head.appendChild(script);
     }
 
-    // Initialize automatically on page load
-    setRegion(detectIndiaByTimezone());
+    function renderPayPalButton() {
+      const container = document.getElementById("paypal-button-container");
+      const plan = PRICING[selectedPlanKey];
+      container.innerHTML = "";
+
+      if (!PAYPAL_CLIENT_ID || PAYPAL_CLIENT_ID === "YOUR_PAYPAL_CLIENT_ID") {
+        container.innerHTML = `
+          <button class="pay-btn" type="button" style="background:#475569;" onclick="showStatus('PayPal Client ID abhi pending hai. Client ID milte hi PAYPAL_CLIENT_ID mein daal dein.')">
+            PayPal Ready Soon ($${plan.usd} USD)
+          </button>
+        `;
+        return;
+      }
+
+      loadPayPalSdk(() => {
+        container.innerHTML = "";
+        window.paypal.Buttons({
+          createOrder: function (data, actions) {
+            return actions.order.create({
+              purchase_units: [{
+                description: `Viral Clip Studio - ${plan.name}`,
+                amount: {
+                  currency_code: "USD",
+                  value: plan.usd
+                }
+              }]
+            });
+          },
+          onApprove: function (data, actions) {
+            return actions.order.capture().then(function (details) {
+              showStatus(`PayPal Payment Successful! Order ID: ${details.id}`);
+            });
+          },
+          onError: function (err) {
+            console.error("PayPal Checkout Error:", err);
+            showStatus("PayPal checkout mein dikkat aayi. Kripya dubara try karein.");
+          }
+        }).render("#paypal-button-container");
+      });
+    }
+
+    // Initial UI setup
+    updatePricesUI();
   </script>
 </body>
 </html>
