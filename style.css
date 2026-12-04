@@ -24,7 +24,9 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  scroll-padding-top: 88px;
+  overflow-x: clip;
 }
 
 body {
@@ -38,6 +40,7 @@ body {
   background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
   color: var(--text-secondary);
   line-height: 1.65;
+  overflow-x: clip;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
