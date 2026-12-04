@@ -589,7 +589,7 @@ footer .links {
     padding: 24px 20px;
   }
 }
-/* Side Rail Ads — Scroll Naturally With Page */
+/* Universal Responsive Side Ad Rails — Scroll With Page */
 .side-ad-rail {
   position: relative;
   width: 120px;
@@ -633,8 +633,16 @@ footer .links {
   color: var(--text-secondary, #cbd5e1);
 }
 
-@media (min-width: 1200px) {
+/* Show side rails only on extra-wide screens where enough side margin exists */
+@media (min-width: 1400px) {
   .side-ad-rail {
     display: flex;
+  }
+}
+
+/* Ensure all viewports scroll cleanly as a single page */
+@media (max-width: 1399px) {
+  .side-ad-rail {
+    display: none;
   }
 }
