@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
   <style>
     :root {
       --bg: #070b14;
@@ -25,9 +24,11 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: auto;
-           scroll-padding-top: 84px;
-           overflow-x: clip; }
+    html {
+      scroll-behavior: auto;
+      scroll-padding-top: 84px;
+      overflow-x: clip;
+    }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
@@ -55,7 +56,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(7, 11, 20, 0.82);
+      background: rgba(7, 11, 20, 0.86);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
@@ -102,8 +103,74 @@
     }
     .nav-cta:hover { transform: translateY(-1px); opacity: 0.92; }
 
-    /* Hero */
-    .hero { padding: 84px 0 60px; text-align: center; }
+    /* Universal 3-Column Page Layout (Scrolls Naturally Together) */
+    .page-layout {
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+    .page-main {
+      width: 100%;
+      min-width: 0;
+    }
+    .side-ad-rail {
+      display: none;
+    }
+    .side-ad-box {
+      width: 100%;
+      min-height: 540px;
+      padding: 16px 10px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px dashed rgba(56, 189, 248, 0.38);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: center;
+    }
+    .side-ad-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+    }
+    .side-ad-note {
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+    @media (min-width: 1200px) {
+      .page-layout {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr) 150px;
+        gap: 16px;
+        max-width: 1540px;
+        margin: 0 auto;
+        padding: 0 14px;
+        align-items: start;
+      }
+      .side-ad-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        padding-top: 84px;
+        padding-bottom: 40px;
+      }
+    }
+
+    /* Hero (Normal Scrolling Flow — Never Stuck) */
+    header.hero {
+      position: relative;
+      display: block;
+      padding: 84px 0 60px;
+      text-align: center;
+    }
     .pill {
       display: inline-flex;
       align-items: center;
@@ -169,7 +236,7 @@
     /* Trust Bar */
     .trust-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 16px;
       margin-top: 54px;
       padding: 22px;
@@ -182,7 +249,7 @@
     .trust-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
 
     /* Sections */
-    section { padding: 70px 0; }
+    section { padding: 70px 0; scroll-margin-top: 84px; }
     .section-head { text-align: center; max-width: 640px; margin: 0 auto 44px; }
     .section-kicker {
       font-size: 0.78rem;
@@ -196,7 +263,7 @@
     .section-sub { color: var(--muted); font-size: 0.98rem; }
 
     /* Apps Grid */
-    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; }
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
     .app-card {
       background: linear-gradient(180deg, rgba(22, 32, 51, 0.85), rgba(15, 23, 42, 0.95));
       border: 1px solid var(--border);
@@ -343,7 +410,7 @@
     .faq-item.open .faq-a { max-height: 220px; padding-bottom: 18px; }
 
     /* Footer */
-    footer { border-top: 1px solid var(--border); background: rgba(15, 23, 42, 0.5); padding: 48px 0 32px; margin-top: 40px; }
+    footer { border-top: 1px solid var(--border); background: rgba(15, 23, 42, 0.5); padding: 48px 0 32px; margin-top: 40px; position: relative; z-index: 1; }
     .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 28px; margin-bottom: 32px; }
     .footer-brand p { color: var(--muted); font-size: 0.88rem; max-width: 300px; margin-top: 10px; }
     .footer-col h4 { font-size: 0.9rem; margin-bottom: 12px; color: var(--text); }
@@ -410,272 +477,292 @@
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="container">
-      <div class="pill">
-        <span class="pill-dot"></span>
-        <span>Android &amp; iOS Creator Ecosystem</span>
+  <div class="page-layout">
+    <!-- LEFT SIDE AD RAIL (Scrolls naturally with the page on screens >= 1200px) -->
+    <aside class="side-ad-rail left-rail" aria-label="Left Side Ads">
+      <div class="side-ad-box">
+        <span class="side-ad-badge">Ad</span>
+        <div class="side-ad-note">Viral Clip Studio v1.1.0 — Filmora 16 FX &amp; Fast Exports</div>
+        <a href="#apps" class="btn btn-secondary" style="padding:7px 12px;font-size:0.76rem;">Get APK</a>
       </div>
-      <h1>Smart Mobile Apps Built for <span class="gradient-text">Android &amp; iOS Creators</span></h1>
-      <p>Fast, lightweight, and clutter-free mobile tools crafted by NovaLabs. Download official Android releases, request new apps, or hire us for custom mobile &amp; web builds.</p>
-      <div class="hero-actions">
-        <a href="#apps" class="btn btn-primary">Explore &amp; Download Apps</a>
-        <a href="#request" class="btn btn-secondary">Request an App / Hire Us</a>
+      <div class="side-ad-box">
+        <span class="side-ad-badge">Ad Space</span>
+        <div class="side-ad-note">Vertical Ad Slot (160×600 Ready)</div>
+        <a href="#request" class="btn btn-secondary" style="padding:7px 12px;font-size:0.76rem;">Advertise</a>
       </div>
+    </aside>
 
-      <div class="trust-bar">
-        <div class="trust-item">
-          <div class="trust-val">Android &amp; iOS</div>
-          <div class="trust-label">Cross-Platform Creator Suite</div>
+    <!-- CENTER MAIN PAGE CONTENT -->
+    <main class="page-main">
+      <header class="hero">
+        <div class="container">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span>Android &amp; iOS Creator Ecosystem</span>
+          </div>
+          <h1>Smart Mobile Apps Built for <span class="gradient-text">Android &amp; iOS Creators</span></h1>
+          <p>Fast, lightweight, and clutter-free mobile tools crafted by NovaLabs. Download official Android releases, request new apps, or hire us for custom mobile &amp; web builds.</p>
+          <div class="hero-actions">
+            <a href="#apps" class="btn btn-primary">Explore &amp; Download Apps</a>
+            <a href="#request" class="btn btn-secondary">Request an App / Hire Us</a>
+          </div>
+
+          <div class="trust-bar">
+            <div class="trust-item">
+              <div class="trust-val">Android &amp; iOS</div>
+              <div class="trust-label">Cross-Platform Creator Suite</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-val">100% Official</div>
+              <div class="trust-label">Verified Releases &amp; App Store</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-val">Custom Builds</div>
+              <div class="trust-label">Personal APKs &amp; Websites</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-val">India &amp; Global</div>
+              <div class="trust-label">UPI, Cards &amp; PayPal Support</div>
+            </div>
+          </div>
         </div>
-        <div class="trust-item">
-          <div class="trust-val">100% Official</div>
-          <div class="trust-label">Verified Releases &amp; App Store</div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-val">Custom Builds</div>
-          <div class="trust-label">Personal APKs &amp; Websites</div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-val">India &amp; Global</div>
-          <div class="trust-label">UPI, Cards &amp; PayPal Support</div>
-        </div>
-      </div>
-    </div>
-  </header>
+      </header>
 
-  <!-- LEFT & RIGHT SIDE AD RAILS (Visible on wide screens >= 1360px) -->
-  <aside class="side-ad-rail left-rail" aria-label="Left Side Ad">
-    <span class="side-ad-badge">Ad</span>
-    <div class="side-ad-note">Viral Clip Studio v1.1.0 — Filmora 16 FX &amp; Fast Exports</div>
-    <a href="#apps" class="btn btn-secondary" style="padding:6px 10px;font-size:0.75rem;">Get APK</a>
-  </aside>
+      <section id="apps">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">App Directory</div>
+            <h2 class="section-title">Official NovaLabs Apps</h2>
+            <p class="section-sub">Download verified Android APKs directly from NovaLabs or check iOS App Store availability for iPhone &amp; iPad.</p>
+          </div>
 
-  <aside class="side-ad-rail right-rail" aria-label="Right Side Ad">
-    <span class="side-ad-badge">Ad</span>
-    <div class="side-ad-note">30-Day Pro Pass — Unlimited Clips &amp; Ad-Free Studio</div>
-    <a href="#pro-pass" class="btn btn-secondary" style="padding:6px 10px;font-size:0.75rem;">Go Pro</a>
-  </aside>
-
-  <section id="apps">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">App Directory</div>
-        <h2 class="section-title">Official NovaLabs Apps</h2>
-        <p class="section-sub">Download verified Android APKs directly from NovaLabs or check iOS App Store availability for iPhone &amp; iPad.</p>
-      </div>
-
-      <div class="apps-grid">
-        <div class="app-card featured">
-          <div>
-            <div class="app-top">
-              <div class="app-icon">VC</div>
-              <div class="badge-group">
-                <span class="badge">Android • v1.1.0</span>
-                <span class="badge ios-badge">iOS • Soon</span>
+          <div class="apps-grid">
+            <div class="app-card featured">
+              <div>
+                <div class="app-top">
+                  <div class="app-icon">VC</div>
+                  <div class="badge-group">
+                    <span class="badge">Android • v1.1.0</span>
+                    <span class="badge ios-badge">iOS • Soon</span>
+                  </div>
+                </div>
+                <h3 class="app-name">Viral Clip Studio</h3>
+                <p class="app-desc">Create, trim, and export short viral clips effortlessly with creator-ready presets and ad-free Pro exports.</p>
+                <ul class="feature-list">
+                  <li><span class="check">✓</span> Free daily clips included out of the box</li>
+                  <li><span class="check">✓</span> Unlimited ad-free exports with 30-Day Pro Pass</li>
+                  <li><span class="check">✓</span> Built for YouTube Shorts, Reels &amp; TikTok creators</li>
+                </ul>
+              </div>
+              <div>
+                <div class="meta-row">
+                  <span>Android 8.0+ (~207 MB)</span>
+                  <span>•</span>
+                  <span>iOS 15+ (App Store Soon)</span>
+                </div>
+                <div class="card-actions">
+                  <a href="https://github.com/asrex456-ui/novalabs/releases/download/v1.1.0/Viral-Clip-Studio-v1.1.0.apk" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.02 10.97 2.5 13.53 2.5 16.5h19c0-2.97-1.52-5.53-3.9-7.02zM8.5 13.75c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm7 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+                    Android APK
+                  </a>
+                  <a href="#faq" class="btn btn-ios">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
+                    iOS (Soon)
+                  </a>
+                </div>
+                <div class="pro-link-row">
+                  <a href="#pro-pass">View 30-Day Pro Pass Plans →</a>
+                </div>
               </div>
             </div>
-            <h3 class="app-name">Viral Clip Studio</h3>
-            <p class="app-desc">Create, trim, and export short viral clips effortlessly with creator-ready presets and ad-free Pro exports.</p>
-            <ul class="feature-list">
-              <li><span class="check">✓</span> Free daily clips included out of the box</li>
-              <li><span class="check">✓</span> Unlimited ad-free exports with 30-Day Pro Pass</li>
-              <li><span class="check">✓</span> Built for YouTube Shorts, Reels &amp; TikTok creators</li>
-            </ul>
-          </div>
-          <div>
-            <div class="meta-row">
-              <span>Android 8.0+ (~207 MB)</span>
-              <span>•</span>
-              <span>iOS 15+ (App Store Soon)</span>
-            </div>
-            <div class="card-actions">
-              <a href="https://github.com/asrex456-ui/novalabs/releases/download/v1.1.0/Viral-Clip-Studio-v1.1.0.apk" class="btn btn-primary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.02 10.97 2.5 13.53 2.5 16.5h19c0-2.97-1.52-5.53-3.9-7.02zM8.5 13.75c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm7 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
-                Android APK
-              </a>
-              <a href="#faq" class="btn btn-ios">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
-                iOS (Soon)
-              </a>
-            </div>
-            <div class="pro-link-row">
-              <a href="#pro-pass">View 30-Day Pro Pass Plans →</a>
-            </div>
-          </div>
-        </div>
 
-        <div class="app-card">
-          <div>
-            <div class="app-top">
-              <div class="app-icon muted">NL</div>
-              <div class="badge-group">
-                <span class="badge soon">Android &amp; iOS</span>
-                <span class="badge soon">In Lab</span>
+            <div class="app-card">
+              <div>
+                <div class="app-top">
+                  <div class="app-icon muted">NL</div>
+                  <div class="badge-group">
+                    <span class="badge soon">Android &amp; iOS</span>
+                    <span class="badge soon">In Lab</span>
+                  </div>
+                </div>
+                <h3 class="app-name">NovaLabs AI Studio</h3>
+                <p class="app-desc">Our upcoming cross-platform AI utility for voiceovers, captions, and quick social media workflows on Android and iPhone.</p>
+                <ul class="feature-list">
+                  <li><span class="check">•</span> Unified Pro Pass across Android &amp; iOS</li>
+                  <li><span class="check">•</span> Optimized for international &amp; Indian creators</li>
+                  <li><span class="check">•</span> Launching on Google Play, Direct APK &amp; App Store</li>
+                </ul>
+              </div>
+              <div>
+                <div class="meta-row">
+                  <span>Android &amp; iOS</span>
+                  <span>•</span>
+                  <span>Upcoming Release</span>
+                </div>
+                <div class="card-actions single">
+                  <a href="#" class="btn btn-disabled">In Development — Launching Soon</a>
+                </div>
               </div>
             </div>
-            <h3 class="app-name">NovaLabs AI Studio</h3>
-            <p class="app-desc">Our upcoming cross-platform AI utility for voiceovers, captions, and quick social media workflows on Android and iPhone.</p>
-            <ul class="feature-list">
-              <li><span class="check">•</span> Unified Pro Pass across Android &amp; iOS</li>
-              <li><span class="check">•</span> Optimized for international &amp; Indian creators</li>
-              <li><span class="check">•</span> Launching on Google Play, Direct APK &amp; App Store</li>
-            </ul>
           </div>
-          <div>
-            <div class="meta-row">
-              <span>Android &amp; iOS</span>
-              <span>•</span>
-              <span>Upcoming Release</span>
+        </div>
+      </section>
+
+      <section id="pro-pass">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Simple Pricing</div>
+            <h2 class="section-title">30-Day Creator Pro Pass</h2>
+            <p class="section-sub">No forced auto-renewals. Pay once for 30 days of unlimited ad-free exports directly inside the app.</p>
+          </div>
+
+          <div class="pricing-wrap">
+            <div class="pricing-top">
+              <div>
+                <h3 style="font-size: 1.2rem; font-weight: 800;">Viral Clip Studio — Pro Pass</h3>
+                <p style="font-size: 0.88rem; color: var(--muted);">Select your region and plan</p>
+              </div>
+              <div class="region-switch">
+                <button class="region-btn active" onclick="setRegion('IN', this)">India (INR)</button>
+                <button class="region-btn" onclick="setRegion('GLOBAL', this)">Global (USD)</button>
+              </div>
             </div>
-            <div class="card-actions single">
-              <a href="#" class="btn btn-disabled">In Development — Launching Soon</a>
+
+            <div class="plans-grid">
+              <div class="plan-card selected" id="plan-starter" onclick="selectPlan('starter')">
+                <div class="plan-name">Creator Starter Pass</div>
+                <div class="plan-price" id="price-starter">₹49</div>
+                <div class="plan-desc">30-day access to unlimited daily clips, standard presets, and ad-free exports.</div>
+              </div>
+              <div class="plan-card" id="plan-pro" onclick="selectPlan('pro')">
+                <div class="plan-name">Creator Pro Pass</div>
+                <div class="plan-price" id="price-pro">₹199</div>
+                <div class="plan-desc">30-day full access to Pro templates, batch tools, and priority updates.</div>
+              </div>
+            </div>
+
+            <div class="checkout-bar">
+              <div class="checkout-info">
+                <h4 id="checkout-title">India Checkout (Razorpay)</h4>
+                <p id="checkout-summary">Selected: Creator Starter Pass — ₹49 (UPI / Cards / Netbanking)</p>
+              </div>
+              <a href="#apps" id="checkout-btn" class="btn btn-primary">Activate in App (₹49)</a>
             </div>
           </div>
         </div>
+      </section>
+
+      <section id="request">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Demand &amp; Custom Builds</div>
+            <h2 class="section-title">Request an App or Hire NovaLabs</h2>
+            <p class="section-sub">Have an idea for a new app you want us to release, or need a personal Android APK, iOS app, or website built for you? Send your requirements directly to our inbox.</p>
+          </div>
+
+          <div class="request-wrap">
+            <div class="mode-tabs">
+              <button type="button" class="mode-tab active" id="tab-demand" onclick="setRequestMode('demand')">💡 Request a New App Idea</button>
+              <button type="button" class="mode-tab" id="tab-custom" onclick="setRequestMode('custom')">🚀 Order Custom App / Website</button>
+            </div>
+
+            <form action="https://formsubmit.co/asrex456@gmail.com" method="POST">
+              <input type="hidden" name="_subject" id="form-subject" value="[NovaLabs] New App Demand from Website" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="Request_Mode" id="request-mode-input" value="Public App Idea / Demand" />
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="visitor-name">Your Name *</label>
+                  <input class="form-control" type="text" id="visitor-name" name="Name" placeholder="e.g. Rahul Sharma" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="visitor-email">Your Email Address *</label>
+                  <input class="form-control" type="email" id="visitor-email" name="Email" placeholder="you@example.com" required />
+                </div>
+
+                <div class="form-group" id="project-type-group">
+                  <label for="project-type">What Do You Need?</label>
+                  <select class="form-control" id="project-type" name="Project_Type">
+                    <option value="Android APK App">Android App (APK)</option>
+                    <option value="iOS App (iPhone/iPad)">iOS App (iPhone / iPad)</option>
+                    <option value="Android + iOS Both">Android + iOS Both</option>
+                    <option value="Business / Personal Website">Website (Business / Portfolio / Landing Page)</option>
+                    <option value="App + Website Combo">App + Website Combo</option>
+                  </select>
+                </div>
+
+                <div class="form-group" id="budget-group" style="display: none;">
+                  <label for="budget-range">Estimated Budget (For Custom Orders)</label>
+                  <select class="form-control" id="budget-range" name="Estimated_Budget">
+                    <option value="Not sure yet / Need Quote">Not sure yet — Need a Quote</option>
+                    <option value="₹5,000 – ₹15,000 ($60 – $180)">₹5,000 – ₹15,000 ($60 – $180)</option>
+                    <option value="₹15,000 – ₹40,000 ($180 – $500)">₹15,000 – ₹40,000 ($180 – $500)</option>
+                    <option value="₹40,000+ ($500+)">₹40,000+ ($500+)</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="requirement-details" id="details-label">Describe the App You Want Us to Build *</label>
+                  <textarea class="form-control" id="requirement-details" name="Requirements" placeholder="Tell us what features you want, what problem it should solve, or any reference app/website..." required></textarea>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <div class="direct-mail-note">
+                  Prefer sending an email directly? Write to <a href="mailto:asrex456@gmail.com?subject=NovaLabs%20App%20%2F%20Website%20Inquiry">asrex456@gmail.com</a>
+                </div>
+                <button type="submit" class="btn btn-accent" id="submit-btn">Send App Request</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Support</div>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">When will Viral Clip Studio launch for iOS (iPhone &amp; iPad)? <span>+</span></button>
+              <div class="faq-a">Our iOS build for international iPhone and iPad users is in preparation for the Apple App Store and TestFlight. Because Apple requires App Store distribution for iOS devices, the official App Store link will appear right on this page once published.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">How do I install the Android APK safely? <span>+</span></button>
+              <div class="faq-a">Tap the green "Android APK" button above, open the downloaded file on your Android phone, and allow "Install from this source" if prompted. All NovaLabs APKs are signed and hosted directly via official releases.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">Can I hire NovaLabs to build a personal APK or website? <span>+</span></button>
+              <div class="faq-a">Yes! Use the "Order Custom App / Website" tab in the Request section above or email your requirements to asrex456@gmail.com. We review every inquiry and reply directly by email.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">How does the 30-Day Pro Pass activate? <span>+</span></button>
+              <div class="faq-a">Once you complete payment inside Viral Clip Studio via UPI, Card, Netbanking, or PayPal, your Pro Pass activates immediately and stays saved on your account.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RIGHT SIDE AD RAIL (Scrolls naturally with the page on screens >= 1200px) -->
+    <aside class="side-ad-rail right-rail" aria-label="Right Side Ads">
+      <div class="side-ad-box">
+        <span class="side-ad-badge">Ad</span>
+        <div class="side-ad-note">30-Day Pro Pass — Unlimited Clips &amp; Ad-Free Studio</div>
+        <a href="#pro-pass" class="btn btn-secondary" style="padding:7px 12px;font-size:0.76rem;">Go Pro</a>
       </div>
-    </div>
-  </section>
-
-  <section id="pro-pass">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Simple Pricing</div>
-        <h2 class="section-title">30-Day Creator Pro Pass</h2>
-        <p class="section-sub">No forced auto-renewals. Pay once for 30 days of unlimited ad-free exports directly inside the app.</p>
+      <div class="side-ad-box">
+        <span class="side-ad-badge">Ad Space</span>
+        <div class="side-ad-note">Vertical Ad Slot (160×600 Ready)</div>
+        <a href="#request" class="btn btn-secondary" style="padding:7px 12px;font-size:0.76rem;">Advertise</a>
       </div>
-
-      <div class="pricing-wrap">
-        <div class="pricing-top">
-          <div>
-            <h3 style="font-size: 1.2rem; font-weight: 800;">Viral Clip Studio — Pro Pass</h3>
-            <p style="font-size: 0.88rem; color: var(--muted);">Select your region and plan</p>
-          </div>
-          <div class="region-switch">
-            <button class="region-btn active" onclick="setRegion('IN', this)">India (INR)</button>
-            <button class="region-btn" onclick="setRegion('GLOBAL', this)">Global (USD)</button>
-          </div>
-        </div>
-
-        <div class="plans-grid">
-          <div class="plan-card selected" id="plan-starter" onclick="selectPlan('starter')">
-            <div class="plan-name">Creator Starter Pass</div>
-            <div class="plan-price" id="price-starter">₹49</div>
-            <div class="plan-desc">30-day access to unlimited daily clips, standard presets, and ad-free exports.</div>
-          </div>
-          <div class="plan-card" id="plan-pro" onclick="selectPlan('pro')">
-            <div class="plan-name">Creator Pro Pass</div>
-            <div class="plan-price" id="price-pro">₹199</div>
-            <div class="plan-desc">30-day full access to Pro templates, batch tools, and priority updates.</div>
-          </div>
-        </div>
-
-        <div class="checkout-bar">
-          <div class="checkout-info">
-            <h4 id="checkout-title">India Checkout (Razorpay)</h4>
-            <p id="checkout-summary">Selected: Creator Starter Pass — ₹49 (UPI / Cards / Netbanking)</p>
-          </div>
-          <a href="#apps" id="checkout-btn" class="btn btn-primary">Activate in App (₹49)</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="request">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Demand &amp; Custom Builds</div>
-        <h2 class="section-title">Request an App or Hire NovaLabs</h2>
-        <p class="section-sub">Have an idea for a new app you want us to release, or need a personal Android APK, iOS app, or website built for you? Send your requirements directly to our inbox.</p>
-      </div>
-
-      <div class="request-wrap">
-        <div class="mode-tabs">
-          <button type="button" class="mode-tab active" id="tab-demand" onclick="setRequestMode('demand')">💡 Request a New App Idea</button>
-          <button type="button" class="mode-tab" id="tab-custom" onclick="setRequestMode('custom')">🚀 Order Custom App / Website</button>
-        </div>
-
-        <form action="https://formsubmit.co/asrex456@gmail.com" method="POST">
-          <input type="hidden" name="_subject" id="form-subject" value="[NovaLabs] New App Demand from Website" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="Request_Mode" id="request-mode-input" value="Public App Idea / Demand" />
-
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="visitor-name">Your Name *</label>
-              <input class="form-control" type="text" id="visitor-name" name="Name" placeholder="e.g. Rahul Sharma" required />
-            </div>
-
-            <div class="form-group">
-              <label for="visitor-email">Your Email Address *</label>
-              <input class="form-control" type="email" id="visitor-email" name="Email" placeholder="you@example.com" required />
-            </div>
-
-            <div class="form-group" id="project-type-group">
-              <label for="project-type">What Do You Need?</label>
-              <select class="form-control" id="project-type" name="Project_Type">
-                <option value="Android APK App">Android App (APK)</option>
-                <option value="iOS App (iPhone/iPad)">iOS App (iPhone / iPad)</option>
-                <option value="Android + iOS Both">Android + iOS Both</option>
-                <option value="Business / Personal Website">Website (Business / Portfolio / Landing Page)</option>
-                <option value="App + Website Combo">App + Website Combo</option>
-              </select>
-            </div>
-
-            <div class="form-group" id="budget-group" style="display: none;">
-              <label for="budget-range">Estimated Budget (For Custom Orders)</label>
-              <select class="form-control" id="budget-range" name="Estimated_Budget">
-                <option value="Not sure yet / Need Quote">Not sure yet — Need a Quote</option>
-                <option value="₹5,000 – ₹15,000 ($60 – $180)">₹5,000 – ₹15,000 ($60 – $180)</option>
-                <option value="₹15,000 – ₹40,000 ($180 – $500)">₹15,000 – ₹40,000 ($180 – $500)</option>
-                <option value="₹40,000+ ($500+)">₹40,000+ ($500+)</option>
-              </select>
-            </div>
-
-            <div class="form-group full">
-              <label for="requirement-details" id="details-label">Describe the App You Want Us to Build *</label>
-              <textarea class="form-control" id="requirement-details" name="Requirements" placeholder="Tell us what features you want, what problem it should solve, or any reference app/website..." required></textarea>
-            </div>
-          </div>
-
-          <div class="form-footer">
-            <div class="direct-mail-note">
-              Prefer sending an email directly? Write to <a href="mailto:asrex456@gmail.com?subject=NovaLabs%20App%20%2F%20Website%20Inquiry">asrex456@gmail.com</a>
-            </div>
-            <button type="submit" class="btn btn-accent" id="submit-btn">Send App Request</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Support</div>
-        <h2 class="section-title">Frequently Asked Questions</h2>
-      </div>
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">When will Viral Clip Studio launch for iOS (iPhone &amp; iPad)? <span>+</span></button>
-          <div class="faq-a">Our iOS build for international iPhone and iPad users is in preparation for the Apple App Store and TestFlight. Because Apple requires App Store distribution for iOS devices, the official App Store link will appear right on this page once published.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">How do I install the Android APK safely? <span>+</span></button>
-          <div class="faq-a">Tap the green "Android APK" button above, open the downloaded file on your Android phone, and allow "Install from this source" if prompted. All NovaLabs APKs are signed and hosted directly via official releases.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">Can I hire NovaLabs to build a personal APK or website? <span>+</span></button>
-          <div class="faq-a">Yes! Use the "Order Custom App / Website" tab in the Request section above or email your requirements to asrex456@gmail.com. We review every inquiry and reply directly by email.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">How does the 30-Day Pro Pass activate? <span>+</span></button>
-          <div class="faq-a">Once you complete payment inside Viral Clip Studio via UPI, Card, Netbanking, or PayPal, your Pro Pass activates immediately and stays saved on your account.</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </aside>
+  </div>
 
   <footer>
     <div class="container">
