@@ -589,30 +589,33 @@ footer .links {
     padding: 24px 20px;
   }
 }
-/* Side Rail Ad Slots (Desktop Wide Screens) */
+/* Side Rail Ads — Scroll Naturally With Page */
 .side-ad-rail {
-  position: fixed;
-  top: 92px;
-  width: 110px;
-  min-height: 420px;
+  position: relative;
+  width: 120px;
+  min-height: 360px;
   padding: 12px 10px;
-  background: var(--bg-surface);
-  border: 1px dashed var(--border-glow);
+  background: var(--bg-surface, #0f172a);
+  border: 1px dashed var(--border-glow, rgba(56, 189, 248, 0.45));
   border-radius: 12px;
   display: none;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  z-index: 20;
   text-align: center;
 }
+
 .side-ad-rail.left-rail {
-  left: 14px;
+  float: left;
+  margin: 24px 0 24px 14px;
 }
+
 .side-ad-rail.right-rail {
-  right: 14px;
+  float: right;
+  margin: 24px 14px 24px 0;
 }
+
 .side-ad-badge {
   font-size: 0.65rem;
   font-weight: 800;
@@ -621,14 +624,16 @@ footer .links {
   padding: 2px 8px;
   border-radius: 6px;
   background: rgba(56, 189, 248, 0.16);
-  color: var(--accent-cyan);
+  color: var(--accent-cyan, #38bdf8);
 }
+
 .side-ad-note {
   font-size: 0.76rem;
   line-height: 1.4;
-  color: var(--text-secondary);
+  color: var(--text-secondary, #cbd5e1);
 }
-@media (min-width: 1360px) {
+
+@media (min-width: 1200px) {
   .side-ad-rail {
     display: flex;
   }
