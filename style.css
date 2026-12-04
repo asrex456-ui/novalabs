@@ -586,3 +586,47 @@ footer .links {
     padding: 24px 20px;
   }
 }
+/* Side Rail Ad Slots (Desktop Wide Screens) */
+.side-ad-rail {
+  position: fixed;
+  top: 92px;
+  width: 140px;
+  min-height: 420px;
+  padding: 12px 10px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-glow);
+  border-radius: 12px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 20;
+  text-align: center;
+}
+.side-ad-rail.left-rail {
+  left: 14px;
+}
+.side-ad-rail.right-rail {
+  right: 14px;
+}
+.side-ad-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--accent-cyan);
+}
+.side-ad-note {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+@media (min-width: 1360px) {
+  .side-ad-rail {
+    display: flex;
+  }
+}
